@@ -8,8 +8,36 @@ const dbApi = require('./db');
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = __dirname;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '45654';
-const SESSION_SECRET = crypto.createHash('sha256').update(ADMIN_PASSWORD + '::easins_coffee_salt_v1').digest();
+const SESSION_SECRET = process.env.SESSION_SECRET
+  ? crypto.createHash('sha256').update(process.env.SESSION_SECRET).digest()
+  : crypto.randomBytes(32);
 const COOKIE_NAME = 'ec_admin_session';
+
+// In-memory sliding-window rate limiter (anti-brute-force & spam protection)
+const loginAttempts = new Map();
+const writeAttempts = new Map();
+
+function getClientIp(req) {
+  const xff = req.headers['x-forwarded-for'];
+  if (typeof xff === 'string' && xff.trim()) return xff.split(',')[0].trim();
+  return req.socket?.remoteAddress || '127.0.0.1';
+}
+
+function checkRateLimit(store, key, maxHits, windowMs) {
+  const now = Date.now();
+  const list = (store.get(key) || []).filter((ts) => now - ts < windowMs);
+  if (list.length >= maxHits) {
+    store.set(key, list);
+    return false;
+  }
+  list.push(now);
+  store.set(key, list);
+  return true;
+}
+
+function clearRateLimit(store, key) {
+  store.delete(key);
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -31,6 +59,20 @@ const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy': [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https://images.unsplash.com",
+    "media-src 'self'",
+    "frame-src https://maps.google.com https://www.google.com",
+    "connect-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; '),
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -130,6 +172,13 @@ async function handleApi(req, res, parsedUrl) {
   }
 
   if (req.method === 'POST' && pathname === '/api/admin/login') {
+    const ip = getClientIp(req);
+    if (!checkRateLimit(loginAttempts, ip, 5, 5 * 60 * 1000)) {
+      return sendJson(res, 429, {
+        ok: false,
+        error: 'Too many failed login attempts. Please wait 5 minutes and try again.',
+      });
+    }
     try {
       const body = await readJsonBody(req);
       const supplied = typeof body.password === 'string' ? body.password : '';
@@ -138,14 +187,17 @@ async function handleApi(req, res, parsedUrl) {
       if (!crypto.timingSafeEqual(a, b)) {
         return sendJson(res, 401, { ok: false, error: 'Incorrect admin password. Please try again.' });
       }
+      clearRateLimit(loginAttempts, ip);
       const exp = Date.now() + 12 * 60 * 60 * 1000;
       const token = signToken(exp);
       const payload = JSON.stringify({ ok: true, authenticated: true });
+      const isHttps = req.headers['x-forwarded-proto'] === 'https' || Boolean(req.socket?.encrypted);
+      const cookieFlags = `HttpOnly; SameSite=Lax; Path=/; Max-Age=43200${isHttps ? '; Secure' : ''}`;
       res.writeHead(200, {
         ...SECURITY_HEADERS,
         'Content-Type': 'application/json; charset=utf-8',
         'Content-Length': Buffer.byteLength(payload),
-        'Set-Cookie': `${COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=43200`,
+        'Set-Cookie': `${COOKIE_NAME}=${encodeURIComponent(token)}; ${cookieFlags}`,
         'Cache-Control': 'no-store',
       });
       res.end(payload);
@@ -199,7 +251,7 @@ async function handleApi(req, res, parsedUrl) {
       if (
         !isNonEmptyString(body.name, 80) ||
         (body.category !== 'drinks' && body.category !== 'pastries') ||
-        !Number.isFinite(price) || price <= 0 || price > 500 ||
+        !Number.isFinite(price) || price <= 0 || price > 50000 ||
         !isNonEmptyString(body.description, 200)
       ) {
         return sendJson(res, 400, { error: 'Valid name, category (drinks|pastries), positive price, and description are required.' });
@@ -223,8 +275,15 @@ async function handleApi(req, res, parsedUrl) {
     try {
       const slug = decodeURIComponent(pathname.replace('/api/menu/', '')).trim();
       const body = await readJsonBody(req);
+      let priceVal;
+      if (body.price !== undefined) {
+        priceVal = Number(body.price);
+        if (!Number.isFinite(priceVal) || priceVal <= 0 || priceVal > 50000) {
+          return sendJson(res, 400, { error: 'Price must be a positive number up to 50000.' });
+        }
+      }
       const updated = dbApi.updateMenuItem(slug, {
-        price: body.price !== undefined ? Number(body.price) : undefined,
+        price: priceVal,
         is_available: typeof body.is_available === 'boolean' ? body.is_available : undefined,
       });
       if (!updated) return sendJson(res, 404, { error: 'Menu item not found' });
@@ -250,6 +309,9 @@ async function handleApi(req, res, parsedUrl) {
   }
 
   if (req.method === 'POST' && pathname === '/api/contact') {
+    if (!checkRateLimit(writeAttempts, getClientIp(req), 25, 10 * 60 * 1000)) {
+      return sendJson(res, 429, { error: 'Too many requests. Please slow down.' });
+    }
     try {
       const body = await readJsonBody(req);
       if (
@@ -292,6 +354,9 @@ async function handleApi(req, res, parsedUrl) {
   }
 
   if (req.method === 'POST' && pathname === '/api/orders') {
+    if (!checkRateLimit(writeAttempts, getClientIp(req), 25, 10 * 60 * 1000)) {
+      return sendJson(res, 429, { error: 'Too many requests. Please slow down.' });
+    }
     try {
       const body = await readJsonBody(req);
       if (
@@ -319,7 +384,19 @@ async function handleApi(req, res, parsedUrl) {
     const orderNumber = decodeURIComponent(pathname.replace('/api/orders/', '')).trim();
     const order = dbApi.getOrderByNumber(orderNumber);
     if (!order) return sendJson(res, 404, { error: 'Order not found' });
-    return sendJson(res, 200, { order });
+    if (isAdminAuthenticated(req)) {
+      return sendJson(res, 200, { order });
+    }
+    return sendJson(res, 200, {
+      order: {
+        order_number: order.order_number,
+        status: order.status,
+        pickup_time: order.pickup_time,
+        total_amount: order.total_amount,
+        items: order.items,
+        created_at: order.created_at,
+      },
+    });
   }
 
   if (req.method === 'PATCH' && pathname.startsWith('/api/orders/')) {
@@ -345,6 +422,9 @@ async function handleApi(req, res, parsedUrl) {
   }
 
   if (req.method === 'POST' && pathname === '/api/reservations') {
+    if (!checkRateLimit(writeAttempts, getClientIp(req), 25, 10 * 60 * 1000)) {
+      return sendJson(res, 429, { error: 'Too many requests. Please slow down.' });
+    }
     try {
       const body = await readJsonBody(req);
       const partySize = Number(body.party_size);
@@ -396,6 +476,9 @@ async function handleApi(req, res, parsedUrl) {
   }
 
   if (req.method === 'POST' && pathname === '/api/newsletter') {
+    if (!checkRateLimit(writeAttempts, getClientIp(req), 25, 10 * 60 * 1000)) {
+      return sendJson(res, 429, { error: 'Too many requests. Please slow down.' });
+    }
     try {
       const body = await readJsonBody(req);
       if (!isValidEmail(body.email)) {
@@ -429,14 +512,18 @@ function serveStatic(req, res, parsedUrl) {
   }
 
   const baseName = path.basename(fullPath).toLowerCase();
+  const relSegments = path.relative(ROOT_DIR, fullPath).split(path.sep);
   if (
+    relSegments.some((seg) => seg.startsWith('.')) ||
     baseName.endsWith('.db') ||
     baseName.endsWith('.db-wal') ||
     baseName.endsWith('.db-shm') ||
     baseName.endsWith('.log') ||
     baseName.endsWith('.bat') ||
     baseName === 'server.js' ||
-    baseName === 'db.js'
+    baseName === 'db.js' ||
+    baseName === 'package.json' ||
+    baseName === 'package-lock.json'
   ) {
     res.writeHead(403, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain' });
     res.end('403 Forbidden');
