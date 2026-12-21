@@ -3363,4 +3363,165 @@ select {
   }
 }
 
+/* =========================================================
+   SEAMLESS MULTI-PAGE SCROLL TRANSITION (Luxury Curtain)
+   ========================================================= */
+.ec-page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2400;
+  background: radial-gradient(circle at 50% 42%, #3B2416 0%, #1B1009 78%);
+  color: var(--secondary);
+  display: grid;
+  place-items: center;
+  transform: translate3d(0, 100%, 0);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ec-page-curtain.is-hidden {
+  display: none;
+}
+
+.ec-page-curtain.is-covering {
+  transform: translate3d(0, 0, 0);
+  transition: none;
+  pointer-events: auto;
+}
+
+.ec-page-curtain.is-entering {
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+  pointer-events: auto;
+}
+
+.ec-page-curtain.is-lifting {
+  transform: translate3d(0, -100%, 0);
+  transition: transform 0.72s cubic-bezier(0.77, 0, 0.175, 1);
+  pointer-events: none;
+}
+
+.ec-curtain-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.4s ease 0.16s, transform 0.55s var(--ease-editorial) 0.14s;
+}
+
+.ec-page-curtain.is-entering .ec-curtain-inner,
+.ec-page-curtain.is-covering .ec-curtain-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.ec-curtain-chapter {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.ec-curtain-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--secondary);
+}
+
+.ec-curtain-line {
+  width: 96px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brass), transparent);
+  margin-top: 0.35rem;
+}
+
+.ec-next-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 1.35rem;
+  z-index: 1180;
+  transform: translate3d(-50%, 140%, 0);
+  opacity: 0;
+  pointer-events: none;
+  border: 1px solid rgba(184, 138, 82, 0.55);
+  background: rgba(27, 16, 9, 0.92);
+  backdrop-filter: blur(12px);
+  color: var(--secondary);
+  border-radius: 999px;
+  padding: 0.7rem 1.35rem 0.78rem;
+  min-width: min(290px, calc(100vw - 2rem));
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: transform 0.42s var(--ease-editorial), opacity 0.32s ease, border-color 0.25s ease;
+}
+
+.ec-next-hint.is-visible {
+  transform: translate3d(-50%, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ec-next-hint:hover {
+  border-color: var(--secondary);
+}
+
+.ec-next-hint-copy {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.1rem;
+  width: 100%;
+}
+
+.ec-next-hint-copy small {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.ec-next-hint-copy strong {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-style: italic;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+
+.ec-next-hint-track {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 248, 220, 0.18);
+  overflow: hidden;
+}
+
+.ec-next-hint-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--brass), var(--secondary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.12s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec-page-curtain,
+  .ec-next-hint {
+    transition: none;
+  }
+}
+
 

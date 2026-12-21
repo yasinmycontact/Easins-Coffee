@@ -1059,6 +1059,207 @@
     });
   }
 
+  // =========================================================
+  // 14. SEAMLESS MULTI-PAGE SCROLL TRANSITION (Luxury Curtain)
+  // =========================================================
+  (function initSeamlessPageScroll() {
+    const PAGE_FLOW = [
+      { keys: ['', '/', '/index', '/index.html'], url: 'index.html', label: 'Home', chapter: 'Chapter 01' },
+      { keys: ['/about', '/about/', '/about.html'], url: 'about.html', label: 'About Us', chapter: 'Chapter 02' },
+      { keys: ['/menu', '/menu/', '/menu.html'], url: 'menu.html', label: 'Our Menu', chapter: 'Chapter 03' },
+      { keys: ['/gallery', '/gallery/', '/gallery.html'], url: 'gallery.html', label: 'Gallery', chapter: 'Chapter 04' },
+      { keys: ['/contact', '/contact/', '/contact.html'], url: 'contact.html', label: 'Contact', chapter: 'Chapter 05' },
+    ];
+
+    const rawPath = window.location.pathname.toLowerCase();
+    // Skip admin console and non-storefront paths
+    if (rawPath.includes('/admin')) return;
+
+    const currentIdx = PAGE_FLOW.findIndex((p) => p.keys.includes(rawPath));
+    if (currentIdx === -1) return;
+
+    const isEntering = (() => {
+      try {
+        if (sessionStorage.getItem('ec_page_transition') === '1') {
+          sessionStorage.removeItem('ec_page_transition');
+          return true;
+        }
+      } catch { /* ignore storage errors */ }
+      return false;
+    })();
+
+    // Luxury Curtain Overlay (exit & arrival choreography)
+    const curtain = document.createElement('div');
+    curtain.className = 'ec-page-curtain';
+    curtain.setAttribute('aria-hidden', 'true');
+    const currentPage = PAGE_FLOW[currentIdx];
+    curtain.innerHTML = `
+      <div class="ec-curtain-inner">
+        <span class="ec-curtain-chapter">${currentPage.chapter}</span>
+        <strong class="ec-curtain-title">${currentPage.label}</strong>
+        <span class="ec-curtain-line"></span>
+      </div>
+    `;
+    document.body.appendChild(curtain);
+
+    if (isEntering) {
+      window.scrollTo(0, 0);
+      if (prefersReducedMotion) {
+        curtain.classList.add('is-hidden');
+      } else {
+        curtain.classList.add('is-covering');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            curtain.classList.add('is-lifting');
+            curtain.classList.remove('is-covering');
+            setTimeout(() => curtain.classList.remove('is-lifting'), 760);
+          });
+        });
+      }
+    }
+
+    const nextPage = PAGE_FLOW[currentIdx + 1];
+    if (!nextPage) return;
+
+    // Subtle floating pill shown only when user reaches the very bottom
+    const hint = document.createElement('button');
+    hint.type = 'button';
+    hint.className = 'ec-next-hint';
+    hint.setAttribute('aria-label', `Continue to ${nextPage.label}`);
+    hint.innerHTML = `
+      <span class="ec-next-hint-copy">
+        <small>${nextPage.chapter} &middot; Scroll down again</small>
+        <strong>${nextPage.label} &rarr;</strong>
+      </span>
+      <span class="ec-next-hint-track"><span class="ec-next-hint-fill"></span></span>
+    `;
+    document.body.appendChild(hint);
+    const fillEl = hint.querySelector('.ec-next-hint-fill');
+
+    let atBottom = false;
+    let overscroll = 0;
+    let isTransitioning = false;
+    let decayTimer = null;
+    let touchStartY = null;
+    const THRESHOLD = 140;
+
+    function isOverlayOpen() {
+      return Boolean(
+        document.querySelector('.order-drawer.is-open, .lightbox.is-open, .nav-links.is-open')
+      );
+    }
+
+    function isAtBottom() {
+      const doc = document.documentElement;
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      if (maxScroll < 80) return false;
+      return window.scrollY >= maxScroll - 26;
+    }
+
+    function updateHintState() {
+      if (isTransitioning) return;
+      atBottom = isAtBottom() && !isOverlayOpen();
+      hint.classList.toggle('is-visible', atBottom);
+      if (!atBottom && overscroll > 0) {
+        overscroll = 0;
+        if (fillEl) fillEl.style.transform = 'scaleX(0)';
+      }
+    }
+
+    function triggerNextPage() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      hint.classList.remove('is-visible');
+      if (fillEl) fillEl.style.transform = 'scaleX(1)';
+
+      const chEl = curtain.querySelector('.ec-curtain-chapter');
+      const tEl = curtain.querySelector('.ec-curtain-title');
+      if (chEl) chEl.textContent = nextPage.chapter;
+      if (tEl) tEl.textContent = nextPage.label;
+
+      try {
+        sessionStorage.setItem('ec_page_transition', '1');
+      } catch { /* ignore */ }
+
+      if (prefersReducedMotion) {
+        window.location.href = nextPage.url;
+        return;
+      }
+
+      curtain.classList.remove('is-lifting', 'is-hidden');
+      curtain.classList.add('is-entering');
+      setTimeout(() => {
+        window.location.href = nextPage.url;
+      }, 620);
+    }
+
+    function addOverscroll(delta) {
+      overscroll = Math.min(THRESHOLD, Math.max(0, overscroll + delta));
+      if (fillEl) fillEl.style.transform = `scaleX(${(overscroll / THRESHOLD).toFixed(3)})`;
+      if (decayTimer) clearTimeout(decayTimer);
+      if (overscroll >= THRESHOLD) {
+        triggerNextPage();
+      } else {
+        decayTimer = setTimeout(() => {
+          overscroll = 0;
+          if (fillEl) fillEl.style.transform = 'scaleX(0)';
+        }, 900);
+      }
+    }
+
+    hint.addEventListener('click', triggerNextPage);
+    window.addEventListener('scroll', updateHintState, { passive: true });
+    window.addEventListener('resize', updateHintState, { passive: true });
+
+    window.addEventListener('wheel', (e) => {
+      if (isTransitioning || isOverlayOpen()) return;
+      const tag = e.target?.tagName;
+      if (tag === 'TEXTAREA' || tag === 'INPUT' || tag === 'SELECT') return;
+      if (e.deltaY <= 0) {
+        if (overscroll > 0) addOverscroll(-overscroll);
+        return;
+      }
+      if (isAtBottom()) {
+        atBottom = true;
+        hint.classList.add('is-visible');
+        addOverscroll(e.deltaY * 0.85);
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches && e.touches.length === 1 ? e.touches[0].clientY : null;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (touchStartY === null || isTransitioning || isOverlayOpen()) return;
+      if (!isAtBottom()) return;
+      const y = e.touches[0].clientY;
+      const delta = touchStartY - y;
+      if (delta > 16) {
+        hint.classList.add('is-visible');
+        addOverscroll((delta - 16) * 0.65);
+        touchStartY = y;
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      touchStartY = null;
+    }, { passive: true });
+
+    // Handle bfcache back/forward cleanly
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) {
+        isTransitioning = false;
+        overscroll = 0;
+        if (fillEl) fillEl.style.transform = 'scaleX(0)';
+        curtain.classList.remove('is-entering', 'is-covering', 'is-lifting');
+        updateHintState();
+      }
+    });
+
+    updateHintState();
+  })();
+
   hydrateFromDatabase();
   renderBag();
 })();
