@@ -1,16 +1,9 @@
-<svg width="256" height="256" viewBox="32 24 196 196" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <g id="Generated icon">
-    <g id="steam">
-      <path id="Vector" d="M116 112C94 97 104 67 143 43C162 68 156 96 134 108" stroke-width="8" stroke-linecap="round" stroke="#B88A52"/>
-      <path id="Vector_2" d="M122 116C144 94 119 84 140 59" stroke-width="6" stroke-linecap="round" stroke="#FFF8DC"/>
-    </g>
-    <g id="cup">
-      <path id="Vector_3" d="M178 137H190C211 137 211 166 190 172H174" stroke-width="8.5" stroke-linejoin="round" stroke="#B88A52"/>
-      <path id="Vector_4" d="M66 133H180L176 162C173 184 157 196 136 196H110C89 196 73 184 70 162L66 133Z" stroke-width="8.5" stroke-linejoin="round" stroke="#B88A52"/>
-      <path id="Vector_5" d="M82 145H164" stroke-width="5.5" stroke-linecap="round" stroke="#FFF8DC"/>
-    </g>
-    <g id="saucer">
-      <path id="Vector_6" d="M54 208H192" stroke-width="8" stroke-linecap="round" stroke="#B88A52"/>
-    </g>
+<svg width="256" height="256" viewBox="36 14 184 228" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="diamond-oval-crest">
+    <path d="M128 22C153 52 209 89 209 128C209 167 153 204 128 234C103 204 47 167 47 128C47 89 103 52 128 22Z" stroke-width="6" stroke-linejoin="round" stroke="#B88A52"/>
+    <path d="M128 34C153 63 198 95 198 128C198 161 153 193 128 222C103 193 58 161 58 128C58 95 103 63 128 34Z" stroke-width="2.4" stroke-linejoin="round" stroke="#FFF8DC"/>
+  </g>
+  <g id="tilted-bean-monogram">
+    <path d="M158.755 60.6641C187.291 72.7768 191.747 108.346 175.058 142.543C157.588 178.582 125.112 203.906 97.2449 195.336C68.4575 186.375 64.3918 149.886 79.7694 116.218C96.3191 79.7887 129.968 51.7037 158.755 60.6641ZM121.398 79.5705L119.444 84.173L126.027 89.1399L98.6758 153.575L90.5303 152.29L88.5766 156.893L134.602 176.429L144.258 158.801L139.655 156.847L130.364 165.94L110.113 157.344L122.616 127.887L135.503 133.358L134.748 142.814L139.351 144.768L149.51 120.835L144.907 118.881L138.629 125.994L125.742 120.523L136.682 94.7492L156.013 102.955L156.317 115.034L160.92 116.987L166.503 98.7163L121.398 79.5705Z" fill-rule="evenodd" clip-rule="evenodd" fill="#B88A52"/>
   </g>
 </svg>

@@ -227,18 +227,19 @@ select {
 }
 
 .brand-crest {
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(184, 138, 82, 0.55);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgba(184, 138, 82, 0.16), rgba(20, 12, 7, 0.72));
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 248, 220, 0.14);
+  width: 46px;
+  height: 52px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 12px rgba(184, 138, 82, 0.25));
   display: grid;
   place-items: center;
-  padding: 5px;
+  padding: 0;
   color: var(--secondary);
   flex-shrink: 0;
-  transition: transform 0.45s var(--ease-editorial), border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.45s var(--ease-editorial), filter 0.35s ease;
 }
 
 .brand-logo-mark {
@@ -249,9 +250,8 @@ select {
 }
 
 .brand-logo:hover .brand-crest {
-  transform: scale(1.06) rotate(-4deg);
-  border-color: var(--secondary);
-  box-shadow: 0 8px 22px rgba(184, 138, 82, 0.28);
+  transform: scale(1.08);
+  filter: drop-shadow(0 6px 18px rgba(255, 242, 194, 0.42));
 }
 
 .brand-text {
