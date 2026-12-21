@@ -1,0 +1,16 @@
+<svg width="256" height="256" viewBox="32 24 196 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="Generated icon">
+    <g id="steam">
+      <path id="Vector" d="M116 112C94 97 104 67 143 43C162 68 156 96 134 108" stroke-width="8" stroke-linecap="round" stroke="#B88A52"/>
+      <path id="Vector_2" d="M122 116C144 94 119 84 140 59" stroke-width="6" stroke-linecap="round" stroke="#FFF8DC"/>
+    </g>
+    <g id="cup">
+      <path id="Vector_3" d="M178 137H190C211 137 211 166 190 172H174" stroke-width="8.5" stroke-linejoin="round" stroke="#B88A52"/>
+      <path id="Vector_4" d="M66 133H180L176 162C173 184 157 196 136 196H110C89 196 73 184 70 162L66 133Z" stroke-width="8.5" stroke-linejoin="round" stroke="#B88A52"/>
+      <path id="Vector_5" d="M82 145H164" stroke-width="5.5" stroke-linecap="round" stroke="#FFF8DC"/>
+    </g>
+    <g id="saucer">
+      <path id="Vector_6" d="M54 208H192" stroke-width="8" stroke-linecap="round" stroke="#B88A52"/>
+    </g>
+  </g>
+</svg>
