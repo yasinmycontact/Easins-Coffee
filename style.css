@@ -227,13 +227,13 @@ select {
 }
 
 .brand-crest {
-  width: 46px;
-  height: 52px;
+  width: 50px;
+  height: 42px;
   border: none;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  filter: drop-shadow(0 4px 12px rgba(184, 138, 82, 0.25));
+  filter: drop-shadow(0 4px 12px rgba(224, 109, 59, 0.28));
   display: grid;
   place-items: center;
   padding: 0;
