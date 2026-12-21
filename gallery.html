@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Easins Coffee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-crest" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Easins Coffee</span>
+          <span class="brand-sub">Roastery &amp; Bakery</span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html" class="active" aria-current="page">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button type="button" class="nav-bag-btn" id="open-bag-btn" aria-label="Open pre-order tray">
+          <span>Order</span>
+          <span class="bag-count">0</span>
+        </button>
+        <button type="button" class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow" style="color: var(--brass);">Visual Journal</span>
+        <h1>Atmosphere &amp; Craft</h1>
+        <p>Inside our roastery, baking hearth, and morning espresso service—captured in still photography and film.</p>
+      </div>
+    </section>
+
+    <!-- 6-Image Square Gallery Grid -->
+    <section class="section-pad section-paper">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Stills</span>
+            <h2 class="display-title">Curated <em>Moments</em></h2>
+          </div>
+          <p class="section-sub">Click any photograph to view in full editorial detail.</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="gallery-item" data-reveal>
+            <img src="assets/images/gallery-coffee-cup.jpg" alt="Coffee Cup">
+            <figcaption class="gallery-overlay">
+              <h3>Coffee Cup</h3>
+              <p>Single-origin espresso served warm in hand-glazed ceramic.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal style="--reveal-delay: 80ms">
+            <img src="assets/images/gallery-coffee-shop.jpg" alt="Coffee Shop">
+            <figcaption class="gallery-overlay">
+              <h3>Coffee Shop</h3>
+              <p>Morning sun across our solid walnut espresso bar.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal style="--reveal-delay: 160ms">
+            <img src="assets/images/gallery-pastries.jpg" alt="Pastries">
+            <figcaption class="gallery-overlay">
+              <h3>Pastries</h3>
+              <p>Laminated croissants and morning loaves fresh from the hearth.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal>
+            <img src="assets/images/gallery-coffee-beans.jpg" alt="Coffee Beans">
+            <figcaption class="gallery-overlay">
+              <h3>Coffee Beans</h3>
+              <p>Small-batch roasted Arabica beans resting post-roast.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal style="--reveal-delay: 80ms">
+            <img src="assets/images/gallery-interior.jpg" alt="Coffee Shop Interior">
+            <figcaption class="gallery-overlay">
+              <h3>Coffee Shop Interior</h3>
+              <p>Quiet corners designed for reading, craft, and conversation.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-reveal style="--reveal-delay: 160ms">
+            <img src="assets/images/gallery-latte-art.jpg" alt="Latte Art">
+            <figcaption class="gallery-overlay">
+              <h3>Latte Art</h3>
+              <p>Silky microfoam poured freehand over golden crema.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roastery Films Section -->
+    <section class="section-pad section-dark">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow" style="color: var(--brass);">Motion Studies</span>
+            <h2 class="display-title" style="color: var(--secondary);">In Motion — <em style="color: var(--brass);">Roastery Films</em></h2>
+          </div>
+          <p class="section-sub" style="color: rgba(255, 248, 220, 0.72);">Unfiltered glimpses from our espresso bar during morning service.</p>
+        </div>
+
+        <div class="video-showcase-grid">
+          <article class="video-card" data-reveal>
+            <video src="assets/video/hero-espresso.mp4" autoplay muted loop playsinline controls preload="metadata" poster="assets/images/gallery-coffee-cup.jpg">
+              <source src="assets/video/hero-espresso.mp4" type="video/mp4">
+            </video>
+            <div class="video-card-meta">
+              <h3>Espresso Extraction</h3>
+              <p>9-bar brass portafilter pull yielding rich hazelnut crema.</p>
+            </div>
+          </article>
+
+          <article class="video-card" data-reveal style="--reveal-delay: 90ms">
+            <video src="assets/video/milk-pour.mp4" autoplay muted loop playsinline controls preload="metadata" poster="assets/images/gallery-coffee-shop.jpg">
+              <source src="assets/video/milk-pour.mp4" type="video/mp4">
+            </video>
+            <div class="video-card-meta">
+              <h3>Slow-Motion Pour</h3>
+              <p>Steamed whole milk folding seamlessly into dark espresso.</p>
+            </div>
+          </article>
+
+          <article class="video-card" data-reveal style="--reveal-delay: 180ms">
+            <video src="assets/video/latte-art.mp4" autoplay muted loop playsinline controls preload="metadata" poster="assets/images/gallery-latte-art.jpg">
+              <source src="assets/video/latte-art.mp4" type="video/mp4">
+            </video>
+            <div class="video-card-meta">
+              <h3>Signature Latte Art</h3>
+              <p>Free-pour rosetta artistry finishing every warm mug.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-topbar">
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image preview">&times;</button>
+      </div>
+      <img id="lightbox-img" alt="Gallery preview">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Consistent Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-crest" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Easins Coffee</span>
+            <span class="brand-sub">Roastery &amp; Bakery</span>
+          </span>
+        </a>
+        <p>Satarkul, Uttar Badda, Kazibari, Dhaka · Small-batch specialty coffee and hearth-baked artisan pastries crafted daily.</p>
+        <form class="footer-newsletter" id="footer-newsletter">
+          <input type="email" name="email" required placeholder="Email for roast drops..." aria-label="Newsletter email">
+          <button type="submit">Join</button>
+        </form>
+        <p class="footer-newsletter-msg" id="newsletter-msg" role="status"></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Store Ops (DB)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <ul class="social-links">
+          <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <svg class="footer-hills-line" viewBox="0 0 1200 48" fill="none" aria-hidden="true">
+      <path d="M0 44 Q 180 14, 360 36 T 720 30 T 1080 38 T 1200 28" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+
+    <div class="footer-bottom">
+      <p>© 2026 Easins Coffee. All rights reserved.</p>
+      <p style="font-family: var(--font-mono); font-size: 0.78rem;">Mon–Fri 7am–8pm · Sat–Sun 8am–6pm</p>
+    </div>
+  </footer>
+
+  <!-- Pre-Order Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="order-drawer" id="order-drawer" aria-label="Pre-order tray">
+    <div class="drawer-header">
+      <h3>Pre-Order Tray</h3>
+      <button type="button" class="drawer-close" id="close-bag-btn" aria-label="Close tray">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div id="bag-items-list"></div>
+      <form id="preorder-form" class="form-grid" style="margin-top: 1.5rem;">
+        <div class="form-field">
+          <label for="order-name">Your Name</label>
+          <input type="text" id="order-name" name="customer_name" required placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label for="order-email">Email</label>
+          <input type="email" id="order-email" name="customer_email" required placeholder="you@example.com">
+        </div>
+        <div class="form-field">
+          <label for="order-pickup">Pickup Window</label>
+          <select id="order-pickup" name="pickup_time" required>
+            <option value="In 15 minutes">In 15 minutes</option>
+            <option value="In 30 minutes">In 30 minutes</option>
+            <option value="Tomorrow 8:00 AM">Tomorrow 8:00 AM</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="order-notes">Barista Notes</label>
+          <input type="text" id="order-notes" name="notes" placeholder="Oat milk, extra hot, etc.">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Place Order</button>
+      </form>
+      <div id="order-status" class="form-status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="drawer-footer" style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-weight:600;">Total</span>
+      <strong id="bag-total-amount" style="font-family:var(--font-mono);font-size:1.15rem;color:var(--primary);">৳0</strong>
+    </div>
+  </aside>
+
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

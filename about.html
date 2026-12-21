@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Easins Coffee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-crest" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Easins Coffee</span>
+          <span class="brand-sub">Roastery &amp; Bakery</span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button type="button" class="nav-bag-btn" id="open-bag-btn" aria-label="Open pre-order tray">
+          <span>Order</span>
+          <span class="bag-count">0</span>
+        </button>
+        <button type="button" class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow" style="color: var(--brass);">Heritage &amp; Craft</span>
+        <h1>Our Story &amp; People</h1>
+        <p>Founded on slow roasting, heritage butter lamination, and warm neighborhood hospitality.</p>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="section-pad section-paper">
+      <div class="container">
+        <div class="story-grid">
+          <div class="story-copy" data-reveal>
+            <span class="eyebrow">Est. in the Neighborhood</span>
+            <h2 class="display-title" style="font-size: clamp(2.1rem, 3.8vw, 3.1rem); margin: 0.65rem 0 1.2rem;">Our Story</h2>
+            <p>
+              Easins Coffee began with a single brass espresso machine, a borrowed stone baking deck, and a simple conviction: neighborhood coffee should carry the precision of a fine roastery and the warmth of a sunlit kitchen.
+            </p>
+            <p>
+              Every morning before first light, our bakers fold cultured French butter into fermented pastry dough while our roasters cup small-lot harvests from high-altitude family farms. What arrives at your table is the quiet culmination of patience, temperature, and respect for raw ingredients.
+            </p>
+          </div>
+
+          <div class="editorial-feature-img" data-reveal data-curtain style="--reveal-delay: 120ms;">
+            <video src="assets/video/latte-art.mp4" autoplay muted loop playsinline preload="auto" poster="assets/images/gallery-latte-art.jpg" style="width:100%;height:100%;object-fit:cover;">
+              <source src="assets/video/latte-art.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Mission Section -->
+    <section class="section-pad section-cream">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Guiding Principles</span>
+            <h2 class="display-title">Our <em>Mission</em></h2>
+          </div>
+        </div>
+
+        <div class="mission-grid">
+          <article class="mission-card" data-reveal>
+            <h3>Commitment to Quality Ingredients</h3>
+            <p>
+              We source single-origin Arabica lots directly from ethical growers, organic pasture-raised dairy, unbleached stone-milled flour, and pure Madagascar vanilla—never cutting corners with syrups or artificial shortcuts.
+            </p>
+          </article>
+
+          <article class="mission-card" data-reveal style="--reveal-delay: 110ms;">
+            <h3>Focus on Community</h3>
+            <p>
+              Beyond the espresso bar, our room is built for genuine human connection—hosting local ceramicists, Sunday morning cupping sessions, and a calm refuge where neighbors gather without haste.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Members Section -->
+    <section class="section-pad section-paper">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Executive Leadership</span>
+            <h2 class="display-title">Founder &amp; <em>Leadership</em></h2>
+          </div>
+          <p class="section-sub">The leadership guiding our roastery vision, operations, and hospitality craft.</p>
+        </div>
+
+        <div class="team-grid" id="team-grid">
+          <article class="team-card team-card-founder" data-reveal>
+            <div class="team-avatar">
+              <img src="assets/images/team-yasin-sabir.webp" alt="MD. Easin Shahmir, Founder &amp; Chief Executive Officer">
+            </div>
+            <div>
+              <span class="founder-badge">Principal Owner</span>
+              <h3>MD. Easin Shahmir</h3>
+              <p class="team-role">Founder &amp; Chief Executive Officer</p>
+              <p class="team-bio">Founder and principal owner guiding the vision, direct-trade specialty sourcing, and uncompromising hospitality standard of Easins Coffee.</p>
+            </div>
+          </article>
+
+          <article class="team-card" data-reveal style="--reveal-delay: 110ms;">
+            <div class="team-avatar">
+              <img src="assets/images/team-cofounder-1.jpg" alt="Al Amin, Co-Founder &amp; Chief Operations Officer">
+            </div>
+            <h3>Al Amin</h3>
+            <p class="team-role">Co-Founder &amp; Chief Operations Officer</p>
+            <p class="team-bio">Oversees daily roastery logistics, quality assurance, supply partnerships, and operational excellence across every guest touchpoint.</p>
+          </article>
+
+          <article class="team-card" data-reveal style="--reveal-delay: 220ms;">
+            <div class="team-avatar">
+              <img src="assets/images/team-cofounder-2.jpg" alt="Mahmudul Hasan Naim, Co-Founder &amp; Director of Craft &amp; Hospitality">
+            </div>
+            <h3>Mahmudul Hasan Naim</h3>
+            <p class="team-role">Co-Founder &amp; Director of Craft &amp; Hospitality</p>
+            <p class="team-bio">Leads barista training, seasonal beverage curation, and warm guest experience across the espresso bar and bakery hearth.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Consistent Footer -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-crest" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Easins Coffee</span>
+            <span class="brand-sub">Roastery &amp; Bakery</span>
+          </span>
+        </a>
+        <p>Satarkul, Uttar Badda, Kazibari, Dhaka · Small-batch specialty coffee and hearth-baked artisan pastries crafted daily.</p>
+        <form class="footer-newsletter" id="footer-newsletter">
+          <input type="email" name="email" required placeholder="Email for roast drops..." aria-label="Newsletter email">
+          <button type="submit">Join</button>
+        </form>
+        <p class="footer-newsletter-msg" id="newsletter-msg" role="status"></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Store Ops (DB)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <ul class="social-links">
+          <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <svg class="footer-hills-line" viewBox="0 0 1200 48" fill="none" aria-hidden="true">
+      <path d="M0 44 Q 180 14, 360 36 T 720 30 T 1080 38 T 1200 28" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+
+    <div class="footer-bottom">
+      <p>© 2026 Easins Coffee. All rights reserved.</p>
+      <p style="font-family: var(--font-mono); font-size: 0.78rem;">Mon–Fri 7am–8pm · Sat–Sun 8am–6pm</p>
+    </div>
+  </footer>
+
+  <!-- Pre-Order Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="order-drawer" id="order-drawer" aria-label="Pre-order tray">
+    <div class="drawer-header">
+      <h3>Pre-Order Tray</h3>
+      <button type="button" class="drawer-close" id="close-bag-btn" aria-label="Close tray">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div id="bag-items-list"></div>
+      <form id="preorder-form" class="form-grid" style="margin-top: 1.5rem;">
+        <div class="form-field">
+          <label for="order-name">Your Name</label>
+          <input type="text" id="order-name" name="customer_name" required placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label for="order-email">Email</label>
+          <input type="email" id="order-email" name="customer_email" required placeholder="you@example.com">
+        </div>
+        <div class="form-field">
+          <label for="order-pickup">Pickup Window</label>
+          <select id="order-pickup" name="pickup_time" required>
+            <option value="In 15 minutes">In 15 minutes</option>
+            <option value="In 30 minutes">In 30 minutes</option>
+            <option value="Tomorrow 8:00 AM">Tomorrow 8:00 AM</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="order-notes">Barista Notes</label>
+          <input type="text" id="order-notes" name="notes" placeholder="Oat milk, extra hot, etc.">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Place Order</button>
+      </form>
+      <div id="order-status" class="form-status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="drawer-footer" style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-weight:600;">Total</span>
+      <strong id="bag-total-amount" style="font-family:var(--font-mono);font-size:1.15rem;color:var(--primary);">৳0</strong>
+    </div>
+  </aside>
+
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

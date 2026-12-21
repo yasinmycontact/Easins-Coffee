@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Executive Operations Console — Easins Coffee</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-crest" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Easins Coffee</span>
+          <span class="brand-sub">Executive Store Ops</span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button type="button" class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Admin Password Modal Popup -->
+  <div class="admin-auth-modal" id="admin-auth-modal" role="dialog" aria-modal="true" aria-labelledby="admin-auth-title">
+    <div class="admin-auth-card">
+      <div class="admin-auth-crest" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <span class="eyebrow" style="justify-content:center;">Easins Coffee · Protected</span>
+      <h2 id="admin-auth-title" class="display-title" style="font-size:2.1rem;margin:0.45rem 0 0.5rem;">Admin Access</h2>
+      <p style="color:var(--muted);font-size:0.92rem;">Enter the administrator password to unlock the live Store Operations console.</p>
+      <form id="admin-login-form" class="form-grid" style="text-align:left;margin-top:1.35rem;">
+        <div class="form-field">
+          <label for="admin-password-input">Admin Password</label>
+          <input type="password" id="admin-password-input" required placeholder="Enter password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Dashboard</button>
+      </form>
+      <p class="admin-auth-error" id="admin-auth-error" role="alert"></p>
+      <a href="index.html" style="display:inline-block;margin-top:0.75rem;font-size:0.84rem;color:var(--primary);text-decoration:underline;">&larr; Return to Easins Coffee Storefront</a>
+    </div>
+  </div>
+
+  <div class="admin-shell is-locked" id="admin-shell">
+    <!-- Left Executive Sidebar -->
+    <aside class="admin-sidebar" aria-label="Operations navigation">
+      <div class="admin-owner-pill">
+        <img src="assets/images/team-yasin-sabir.webp" alt="MD. Easin Shahmir">
+        <div>
+          <strong>MD. Easin Shahmir</strong>
+          <span>Founder &amp; CEO</span>
+        </div>
+      </div>
+
+      <ul class="admin-nav-list">
+        <li><a href="#ops-overview" class="admin-nav-link is-active">Overview &amp; Analytics</a></li>
+        <li><a href="#ops-orders" class="admin-nav-link">Pre-Orders Queue</a></li>
+        <li><a href="#ops-reservations" class="admin-nav-link">Table Reservations</a></li>
+        <li><a href="#ops-menu" class="admin-nav-link">Menu &amp; Inventory</a></li>
+        <li><a href="#ops-messages" class="admin-nav-link">Guest Inquiries</a></li>
+        <li><a href="#ops-subscribers" class="admin-nav-link">Roast Drops List</a></li>
+        <li><a href="index.html" class="admin-nav-link" style="color: var(--brass);">View Live Storefront &rarr;</a></li>
+        <li><button type="button" id="admin-logout-btn" class="admin-nav-link" style="width:100%;background:transparent;border:none;cursor:pointer;text-align:left;color:#FCA5A5;">Lock Dashboard</button></li>
+      </ul>
+
+      <div class="admin-engine-badge" id="engine-badge">
+        <span class="engine-dot"></span>
+        <span>SQLite WAL · Live API</span>
+      </div>
+    </aside>
+
+    <!-- Main Operations Workspace -->
+    <main class="admin-main" id="ops-overview">
+      <div class="admin-topbar">
+        <div>
+          <span class="eyebrow">Easins Coffee · Kazibari Flagship</span>
+          <h1 class="display-title" style="font-size: clamp(2rem, 3.6vw, 2.9rem); margin-top: 0.45rem;">
+            Executive <em>Operations</em> Dashboard
+          </h1>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            Satarkul, Uttar Badda, Kazibari, Dhaka · Real-time order dispatch, table seating, inventory &amp; guest communications.
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline-dark" id="refresh-ops">Sync Live DB</button>
+          <a href="menu.html" class="btn btn-primary">Open Store Menu</a>
+        </div>
+      </div>
+
+      <!-- 5 KPI Cards -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <span>Revenue (BDT)</span>
+          <strong id="st-rev">৳0</strong>
+          <div class="admin-stat-sub">Confirmed &amp; active sales</div>
+        </div>
+        <div class="admin-stat-card">
+          <span>Pre-Orders</span>
+          <strong id="st-orders">0</strong>
+          <div class="admin-stat-sub">Counter pickup queue</div>
+        </div>
+        <div class="admin-stat-card">
+          <span>Reservations</span>
+          <strong id="st-res">0</strong>
+          <div class="admin-stat-sub">Tasting room tables</div>
+        </div>
+        <div class="admin-stat-card">
+          <span>Active Menu</span>
+          <strong id="st-menu">12</strong>
+          <div class="admin-stat-sub">Drinks &amp; dawn pastries</div>
+        </div>
+        <div class="admin-stat-card">
+          <span>Inquiries &amp; Subs</span>
+          <strong id="st-comms">0</strong>
+          <div class="admin-stat-sub">Messages &amp; subscribers</div>
+        </div>
+      </div>
+
+      <!-- Analytics + Store Profile Split -->
+      <div class="admin-two-col">
+        <section class="admin-panel" style="margin-bottom: 0;">
+          <div class="admin-panel-head">
+            <div>
+              <span class="eyebrow">Catalog Balance</span>
+              <h2 class="display-title" style="font-size: 1.65rem;">Menu Mix &amp; Availability</h2>
+            </div>
+            <span id="mix-summary" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--primary);">12 / 12 Active</span>
+          </div>
+          <div class="mix-bar-track" aria-hidden="true">
+            <div class="mix-bar-drinks" id="mix-drinks" style="width: 50%;"></div>
+            <div class="mix-bar-pastries" id="mix-pastries" style="width: 50%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.86rem;color:var(--muted);">
+            <span><strong style="color:var(--primary);">● Drinks</strong> <span id="cnt-drinks">6</span> items</span>
+            <span><strong style="color:var(--brass);">● Pastries</strong> <span id="cnt-pastries">6</span> items</span>
+          </div>
+        </section>
+
+        <section class="admin-panel" style="margin-bottom: 0;">
+          <span class="eyebrow">Leadership &amp; Location</span>
+          <h2 class="display-title" style="font-size: 1.65rem; margin-top: 0.35rem;">Branch Profile</h2>
+          <p style="font-size: 0.88rem; color: var(--muted); margin-top: 0.55rem;">
+            <strong>Owner:</strong> MD. Easin Shahmir<br>
+            <strong>Co-Founders:</strong> Al Amin &amp; Mahmudul Hasan Naim<br>
+            <strong>Address:</strong> Satarkul, Uttar Badda, Kazibari, Dhaka<br>
+            <strong>Phone:</strong> 01859636802<br>
+            <strong>Hours:</strong> Mon–Fri 7am–8pm · Sat–Sun 8am–6pm
+          </p>
+        </section>
+      </div>
+
+      <!-- Orders Queue -->
+      <section class="admin-panel" id="ops-orders">
+        <div class="admin-panel-head">
+          <div>
+            <span class="eyebrow">Live Dispatch</span>
+            <h2 class="display-title" style="font-size: 1.8rem;">Pre-Orders Queue</h2>
+          </div>
+          <input type="search" id="ops-order-search" class="menu-search-input" placeholder="Search order # or customer..." aria-label="Search orders">
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr><th>Order #</th><th>Customer</th><th>Items</th><th>Pickup</th><th>Total</th><th>Status</th></tr>
+          </thead>
+          <tbody id="ops-orders-body"><tr><td colspan="6">Loading live orders...</td></tr></tbody>
+        </table>
+      </section>
+
+      <!-- Tasting Table Reservations -->
+      <section class="admin-panel" id="ops-reservations">
+        <div class="admin-panel-head">
+          <div>
+            <span class="eyebrow">Hospitality</span>
+            <h2 class="display-title" style="font-size: 1.8rem;">Tasting Table Reservations</h2>
+          </div>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr><th>Code</th><th>Guest</th><th>Date &amp; Time</th><th>Party</th><th>Seating</th><th>Status</th></tr>
+          </thead>
+          <tbody id="ops-res-body"><tr><td colspan="6">Loading reservations...</td></tr></tbody>
+        </table>
+      </section>
+
+      <!-- Menu Inventory & Add Item -->
+      <section class="admin-panel" id="ops-menu">
+        <div class="admin-panel-head">
+          <div>
+            <span class="eyebrow">Catalog Control</span>
+            <h2 class="display-title" style="font-size: 1.8rem;">Menu Inventory &amp; New Offering</h2>
+          </div>
+        </div>
+
+        <form id="add-menu-form" class="reservation-form-grid" style="margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line);">
+          <div class="form-field"><label for="m-name">Item Name</label><input id="m-name" required placeholder="Caramel Macchiato"></div>
+          <div class="form-field"><label for="m-cat">Category</label><select id="m-cat"><option value="drinks">Drinks</option><option value="pastries">Pastries</option></select></div>
+          <div class="form-field"><label for="m-price">Price (৳)</label><input id="m-price" type="number" step="5" min="10" required placeholder="350"></div>
+          <div class="form-field"><label for="m-desc">Description</label><input id="m-desc" required placeholder="Velvety espresso with salted caramel"></div>
+          <div style="grid-column: 1 / -1;"><button type="submit" class="btn btn-primary">+ Add Offering to Menu</button></div>
+        </form>
+
+        <table class="admin-table">
+          <thead>
+            <tr><th>Item</th><th>Category</th><th>Price</th><th>Availability</th></tr>
+          </thead>
+          <tbody id="ops-menu-body"><tr><td colspan="4">Loading menu...</td></tr></tbody>
+        </table>
+      </section>
+
+      <!-- Guest Messages & Subscribers -->
+      <div class="admin-two-col">
+        <section class="admin-panel" id="ops-messages" style="margin-bottom: 0;">
+          <span class="eyebrow">Inbox</span>
+          <h2 class="display-title" style="font-size: 1.75rem; margin-top: 0.35rem;">Guest Contact Messages</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>From</th><th>Subject</th><th>Message</th><th>Action</th></tr>
+            </thead>
+            <tbody id="ops-msg-body"><tr><td colspan="4">Loading messages...</td></tr></tbody>
+          </table>
+        </section>
+
+        <section class="admin-panel" id="ops-subscribers" style="margin-bottom: 0;">
+          <span class="eyebrow">Community</span>
+          <h2 class="display-title" style="font-size: 1.75rem; margin-top: 0.35rem;">Roast Drop Subscribers</h2>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Email</th><th>Joined</th></tr>
+            </thead>
+            <tbody id="ops-sub-body"><tr><td colspan="2">Loading subscribers...</td></tr></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-bottom" style="padding-top:0;">
+      <p>© 2026 Easins Coffee. All rights reserved.</p>
+      <p><a href="index.html">Back to Easins Coffee Storefront &rarr;</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      }
+
+      let cachedOrders = [];
+
+      function renderOrders(filterText = '') {
+        const q = filterText.trim().toLowerCase();
+        const ob = document.getElementById('ops-orders-body');
+        const list = cachedOrders.filter((o) => !q || (o.order_number + ' ' + o.customer_name + ' ' + o.customer_email).toLowerCase().includes(q));
+        ob.innerHTML = list.length === 0
+          ? '<tr><td colspan="6" style="color:var(--muted);">No matching pre-orders yet.</td></tr>'
+          : list.map((o) => `
+            <tr>
+              <td><code>${esc(o.order_number)}</code></td>
+              <td><strong>${esc(o.customer_name)}</strong><br><small style="color:var(--muted);">${esc(o.customer_email)}</small></td>
+              <td>${o.items.map((i) => `${i.quantity}x ${esc(i.item_name)}`).join(', ')}</td>
+              <td>${esc(o.pickup_time)}</td>
+              <td><strong>৳${Math.round(Number(o.total_amount))}</strong></td>
+              <td>
+                <select data-order="${esc(o.order_number)}" class="status-select ops-order-status">
+                  ${['confirmed','preparing','ready','completed','cancelled'].map((s) => `<option value="${s}" ${o.status===s?'selected':''}>${s}</option>`).join('')}
+                </select>
+              </td>
+            </tr>
+          `).join('');
+
+        ob.querySelectorAll('.ops-order-status').forEach((sel) => {
+          sel.addEventListener('change', async () => {
+            await fetch(`/api/orders/${encodeURIComponent(sel.dataset.order)}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: sel.value }),
+            });
+            loadOps();
+          });
+        });
+      }
+
+      async function loadOps() {
+        try {
+          const [stats, ordersRes, resRes, msgRes, menuRes, subRes] = await Promise.all([
+            fetch('/api/stats').then((r) => r.json()),
+            fetch('/api/orders').then((r) => r.json()),
+            fetch('/api/reservations').then((r) => r.json()),
+            fetch('/api/contact').then((r) => r.json()),
+            fetch('/api/menu?all=1').then((r) => r.json()),
+            fetch('/api/newsletter').then((r) => r.json()),
+          ]);
+
+          document.getElementById('st-rev').textContent = '৳' + Math.round(Number(stats.revenue || 0));
+          document.getElementById('st-orders').textContent = stats.orders;
+          document.getElementById('st-res').textContent = stats.reservations;
+          document.getElementById('st-menu').textContent = `${stats.availableMenuItems}/${stats.menuItems}`;
+          document.getElementById('st-comms').textContent = (stats.contactMessages || 0) + (stats.subscribers || 0);
+
+          const drinksCnt = menuRes.items.filter((i) => i.category === 'drinks').length;
+          const pastriesCnt = menuRes.items.filter((i) => i.category === 'pastries').length;
+          const totalM = Math.max(1, drinksCnt + pastriesCnt);
+          document.getElementById('cnt-drinks').textContent = drinksCnt;
+          document.getElementById('cnt-pastries').textContent = pastriesCnt;
+          document.getElementById('mix-drinks').style.width = `${Math.round((drinksCnt / totalM) * 100)}%`;
+          document.getElementById('mix-pastries').style.width = `${Math.round((pastriesCnt / totalM) * 100)}%`;
+          document.getElementById('mix-summary').textContent = `${stats.availableMenuItems} / ${stats.menuItems} Active`;
+
+          cachedOrders = ordersRes.orders || [];
+          renderOrders(document.getElementById('ops-order-search')?.value || '');
+
+          const rb = document.getElementById('ops-res-body');
+          rb.innerHTML = resRes.reservations.length === 0
+            ? '<tr><td colspan="6" style="color:var(--muted);">No table reservations yet.</td></tr>'
+            : resRes.reservations.map((r) => `
+              <tr>
+                <td><code>${esc(r.confirmation_code)}</code></td>
+                <td><strong>${esc(r.guest_name)}</strong><br><small style="color:var(--muted);">${esc(r.guest_email)}</small></td>
+                <td>${esc(r.reservation_date)} · ${esc(r.reservation_time)}</td>
+                <td>${r.party_size}</td>
+                <td>${esc(r.seating_preference)}</td>
+                <td>
+                  <select data-res="${esc(r.confirmation_code)}" class="status-select ops-res-status">
+                    ${['confirmed','seated','completed','cancelled'].map((s) => `<option value="${s}" ${r.status===s?'selected':''}>${s}</option>`).join('')}
+                  </select>
+                </td>
+              </tr>
+            `).join('');
+
+          const mb = document.getElementById('ops-msg-body');
+          mb.innerHTML = msgRes.messages.length === 0
+            ? '<tr><td colspan="4" style="color:var(--muted);">No contact messages yet.</td></tr>'
+            : msgRes.messages.map((m) => `
+              <tr>
+                <td><strong>${esc(m.name)}</strong><br><small style="color:var(--muted);">${esc(m.email)}</small></td>
+                <td>${esc(m.subject)}</td>
+                <td>${esc(m.message)}</td>
+                <td><button type="button" class="btn-add-order ops-del-msg" data-id="${m.id}">Delete</button></td>
+              </tr>
+            `).join('');
+
+          const sb = document.getElementById('ops-sub-body');
+          sb.innerHTML = (subRes.subscribers || []).length === 0
+            ? '<tr><td colspan="2" style="color:var(--muted);">No subscribers yet.</td></tr>'
+            : subRes.subscribers.map((s) => `<tr><td>${esc(s.email)}</td><td><small>${esc(s.created_at)}</small></td></tr>`).join('');
+
+          const mnb = document.getElementById('ops-menu-body');
+          mnb.innerHTML = menuRes.items.map((item) => `
+            <tr>
+              <td style="display:flex;align-items:center;gap:0.75rem;">
+                <img class="menu-thumb-sm" src="${esc(item.image_url)}" alt="${esc(item.name)}">
+                <div><strong>${esc(item.name)}</strong><br><small style="color:var(--muted);">${esc(item.description)}</small></div>
+              </td>
+              <td style="text-transform:capitalize;">${esc(item.category)}</td>
+              <td><strong>৳${Math.round(Number(item.price))}</strong></td>
+              <td>
+                <button type="button" class="btn-add-order ops-toggle-menu" data-slug="${esc(item.slug)}" data-avail="${item.is_available}">
+                  ${item.is_available ? 'In Stock (Disable)' : 'Sold Out (Enable)'}
+                </button>
+              </td>
+            </tr>
+          `).join('');
+
+          rb.querySelectorAll('.ops-res-status').forEach((sel) => {
+            sel.addEventListener('change', async () => {
+              await fetch(`/api/reservations/${encodeURIComponent(sel.dataset.res)}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: sel.value }),
+              });
+              loadOps();
+            });
+          });
+
+          mb.querySelectorAll('.ops-del-msg').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              await fetch(`/api/contact/${btn.dataset.id}`, { method: 'DELETE' });
+              loadOps();
+            });
+          });
+
+          mnb.querySelectorAll('.ops-toggle-menu').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+              await fetch(`/api/menu/${encodeURIComponent(btn.dataset.slug)}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ is_available: btn.dataset.avail !== '1' }),
+              });
+              loadOps();
+            });
+          });
+        } catch {
+          const badge = document.getElementById('engine-badge');
+          if (badge) badge.innerHTML = '<span class="engine-dot" style="background:#F59E0B;"></span><span>Static Preview Mode</span>';
+        }
+      }
+
+      const authModal = document.getElementById('admin-auth-modal');
+      const adminShell = document.getElementById('admin-shell');
+      const loginForm = document.getElementById('admin-login-form');
+      const authError = document.getElementById('admin-auth-error');
+      const pwInput = document.getElementById('admin-password-input');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+
+      function unlockConsole() {
+        authModal.classList.add('is-hidden');
+        adminShell.classList.remove('is-locked');
+        loadOps();
+      }
+
+      function lockConsole() {
+        authModal.classList.remove('is-hidden');
+        adminShell.classList.add('is-locked');
+        if (pwInput) {
+          pwInput.value = '';
+          pwInput.focus();
+        }
+      }
+
+      async function checkSession() {
+        try {
+          const res = await fetch('/api/admin/session');
+          const data = await res.json();
+          if (res.ok && data.authenticated) {
+            unlockConsole();
+            return;
+          }
+        } catch {}
+        lockConsole();
+      }
+
+      async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      const STATIC_PW_HASH = '512ae843c3bd67a77c90ac5863154a66e44f6e65a1486baa9befe4c9ba80ce8c';
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          authError.textContent = '';
+          try {
+            const res = await fetch('/api/admin/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ password: pwInput.value }),
+            });
+            if (res.status === 404 || res.status === 405) throw new Error('STATIC_MODE');
+            const data = await res.json();
+            if (res.ok && data.authenticated) {
+              unlockConsole();
+            } else {
+              authError.textContent = data.error || 'Incorrect password.';
+            }
+          } catch {
+            // Static GitHub Pages fallback verification
+            const h = await sha256Hex(pwInput.value);
+            if (h === STATIC_PW_HASH) {
+              sessionStorage.setItem('ec_static_admin', '1');
+              unlockConsole();
+            } else {
+              authError.textContent = 'Incorrect admin password. Please try again.';
+            }
+          }
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+          sessionStorage.removeItem('ec_static_admin');
+          try { await fetch('/api/admin/logout', { method: 'POST' }); } catch {}
+          lockConsole();
+        });
+      }
+
+      document.getElementById('refresh-ops').addEventListener('click', loadOps);
+      document.getElementById('ops-order-search').addEventListener('input', (e) => renderOrders(e.target.value));
+      document.getElementById('add-menu-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await fetch('/api/menu', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('m-name').value.trim(),
+            category: document.getElementById('m-cat').value,
+            price: Number(document.getElementById('m-price').value),
+            description: document.getElementById('m-desc').value.trim(),
+          }),
+        });
+        e.target.reset();
+        loadOps();
+      });
+
+      checkSession();
+    })();
+  </script>
+</body>
+</html>

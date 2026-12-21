@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easins Coffee — Specialty Roastery &amp; Artisan Bakery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Preloader Curtain -->
+  <div class="site-preloader" id="site-preloader" aria-hidden="true">
+    <p class="preloader-phrase">Roasted Fresh</p>
+    <svg class="preloader-arc" viewBox="0 0 140 32" fill="none">
+      <path d="M12 8 C42 30, 98 30, 128 8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-crest" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Easins Coffee</span>
+          <span class="brand-sub">Roastery &amp; Bakery</span>
+        </span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button type="button" class="nav-bag-btn" id="open-bag-btn" aria-label="Open pre-order tray">
+          <span>Order</span>
+          <span class="bag-count">0</span>
+        </button>
+        <button type="button" class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 0: Savoy-Inspired 4-Slide Full-Bleed Hero Carousel -->
+    <section class="savoy-hero" aria-label="Featured Coffee Highlights">
+      <div class="hero-slides">
+        <!-- Slide 1: Video -->
+        <div class="hero-slide is-active">
+          <div class="hero-slide-media" aria-hidden="true">
+            <video src="assets/video/hero-espresso.mp4" autoplay muted loop playsinline preload="auto" poster="assets/images/hero-slide-1.jpg"></video>
+            <div class="hero-slide-scrim"></div>
+          </div>
+          <div class="hero-slide-content">
+            <p class="hero-eyebrow">Small-Batch Single Origin · Baked Every Dawn</p>
+            <h1 class="hero-title">Welcome to Easins Coffee</h1>
+            <p class="hero-lead">
+              Freshly roasted single-origin espresso, silky microfoam pours, and warm laminated pastries crafted by hand every morning.
+            </p>
+            <div class="hero-actions">
+              <a href="menu.html" class="btn-savoy is-light">
+                <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+                <span>View Our Menu</span>
+              </a>
+              <a href="#reserve-table" class="btn btn-outline-light">Reserve a Table</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <div class="hero-slide-media" aria-hidden="true">
+            <img src="assets/images/hero-slide-1.jpg" alt="Fresh espresso pouring from portafilter">
+            <div class="hero-slide-scrim"></div>
+          </div>
+          <div class="hero-slide-content">
+            <p class="hero-eyebrow">9-Bar Extraction · Dialed Daily</p>
+            <h2 class="hero-title">Velvet <em>Crema</em> in Every Shot</h2>
+            <p class="hero-lead">
+              High-altitude Ethiopian and Colombian lots pulled with surgical precision for notes of dark cacao and toasted hazelnut.
+            </p>
+            <div class="hero-actions">
+              <a href="menu.html" class="btn-savoy is-light">
+                <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+                <span>Explore Drinks</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+          <div class="hero-slide-media" aria-hidden="true">
+            <img src="assets/images/hero-slide-2.jpg" alt="Barista preparing pour-over filter coffee">
+            <div class="hero-slide-scrim"></div>
+          </div>
+          <div class="hero-slide-content">
+            <p class="hero-eyebrow">Slow Brew Craft · Filter &amp; Chemex</p>
+            <h2 class="hero-title">Hand-Poured <em>Clarity</em></h2>
+            <p class="hero-lead">
+              Unhurried pour-overs brewed to highlight delicate florals, ripe stone fruit, and clean lingering sweetness.
+            </p>
+            <div class="hero-actions">
+              <a href="about.html" class="btn-savoy is-light">
+                <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+                <span>Our Story</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="hero-slide">
+          <div class="hero-slide-media" aria-hidden="true">
+            <img src="assets/images/hero-slide-3.jpg" alt="Espresso machine and grinders inside cafe bar">
+            <div class="hero-slide-scrim"></div>
+          </div>
+          <div class="hero-slide-content">
+            <p class="hero-eyebrow">Warm Hospitality · Neighborhood Room</p>
+            <h2 class="hero-title">A Quiet <em>Morning</em> Sanctuary</h2>
+            <p class="hero-lead">
+              Sunlit tables, warm walnut counters, and hearth-baked croissants pulled crisp every morning at 6:00 AM.
+            </p>
+            <div class="hero-actions">
+              <a href="gallery.html" class="btn-savoy is-light">
+                <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+                <span>Visit Gallery</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-controls">
+        <div class="hero-dots" aria-label="Slide selector">
+          <button type="button" class="hero-dot is-active" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot" aria-label="Slide 3"></button>
+          <button type="button" class="hero-dot" aria-label="Slide 4"></button>
+        </div>
+        <div class="hero-arrows">
+          <button type="button" class="hero-arrow-btn" id="hero-prev" aria-label="Previous slide">&larr;</button>
+          <button type="button" class="hero-arrow-btn" id="hero-next" aria-label="Next slide">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Pinned Rotating Stamp Portal (3-Clip Media Swap on Scroll) -->
+    <section class="portal-section" id="portal-section">
+      <svg class="botanical-corner is-left" viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M10 250 C40 180, 90 120, 170 30"/>
+        <path d="M70 165 C30 155, 18 125, 45 100 C70 115, 78 140, 70 165Z"/>
+        <path d="M115 110 C150 115, 175 95, 165 65 C135 65, 118 85, 115 110Z"/>
+        <path d="M95 135 C65 115, 60 80, 88 65 C106 85, 105 115, 95 135Z"/>
+      </svg>
+      <svg class="botanical-corner is-right" viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <path d="M10 250 C40 180, 90 120, 170 30"/>
+        <path d="M70 165 C30 155, 18 125, 45 100 C70 115, 78 140, 70 165Z"/>
+        <path d="M115 110 C150 115, 175 95, 165 65 C135 65, 118 85, 115 110Z"/>
+      </svg>
+
+      <div class="container">
+        <span class="eyebrow">Roastery Philosophy</span>
+        <h2 class="portal-heading">Every cup of ours <em>oozes</em> with craft</h2>
+
+        <div class="portal-stage">
+          <svg class="portal-rotating-stamp" id="portal-rotating-stamp" viewBox="0 0 320 320" aria-hidden="true">
+            <defs>
+              <path id="stampCircle" d="M160,160 m-126,0 a126,126 0 1,1 252,0 a126,126 0 1,1 -252,0"/>
+            </defs>
+            <text fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="13.5" font-weight="500" letter-spacing="4.2">
+              <textPath href="#stampCircle">
+                SINGLE ORIGIN • SMALL-BATCH ROASTED • ARTISAN BAKERY • CRAFTED AT DAWN •
+              </textPath>
+            </text>
+          </svg>
+          <div class="portal-video-circle">
+            <video class="portal-media-item is-active" src="assets/video/latte-art.mp4" autoplay muted loop playsinline preload="auto"></video>
+            <video class="portal-media-item" src="assets/video/milk-pour.mp4" autoplay muted loop playsinline preload="auto"></video>
+            <img class="portal-media-item" src="assets/images/spot-coldbrew.jpg" alt="18-Hour Cold Brew carafe pour">
+          </div>
+        </div>
+
+        <p class="portal-phase-label" id="portal-phase-label">01 / 03 · Velvet Microfoam Art</p>
+        <p class="portal-copy">
+          Scroll to watch our three signature coffee rituals unfold—from microfoam pours to slow-steeped single origins.
+        </p>
+        <a href="menu.html" class="btn-savoy">
+          <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+          <span>Roast Spotlight</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2: Organic Mocha Wave + Curved Text + Pinned 5-Act Spotlight Theatre -->
+    <div class="wave-banner" aria-hidden="true">
+      <div class="curved-wave-header">
+        <svg class="curved-wave-svg" viewBox="0 0 960 150">
+          <defs>
+            <path id="waveTextArc" d="M 40 120 Q 480 12 920 120"/>
+          </defs>
+          <text class="curved-wave-text" text-anchor="middle">
+            <textPath href="#waveTextArc" startOffset="50%">Come, savour the roast!</textPath>
+          </text>
+        </svg>
+      </div>
+      <svg class="mocha-wave-divider" viewBox="0 0 1440 130" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,48 C240,122 480,8 720,64 C960,120 1200,18 1440,56 L1440,130 L0,130 Z"/>
+      </svg>
+    </div>
+
+    <section class="spotlight-theatre" id="spotlight-theatre" aria-label="Interactive Pinned Coffee Craft Theatre">
+      <div class="theatre-bg-layer" id="theatre-bg-layer"></div>
+
+      <div class="theatre-hud" aria-hidden="true">
+        <span class="theatre-hud-dot is-active"></span>
+        <span class="theatre-hud-dot"></span>
+        <span class="theatre-hud-dot"></span>
+        <span class="theatre-hud-dot"></span>
+        <span class="theatre-hud-dot"></span>
+      </div>
+
+      <div class="theatre-stage">
+        <!-- Act 1: 72-Frame Kinetic Pour Study -->
+        <div class="theatre-act is-interactive" id="theatre-act-1">
+          <div class="theatre-pour-layout">
+            <div class="pour-canvas-wrap">
+              <canvas id="pour-canvas"></canvas>
+              <div class="pour-canvas-vignette"></div>
+            </div>
+
+            <div class="pour-story-panel">
+              <span class="eyebrow" style="color: var(--brass);">Act 01 · Kinetic Pour Study</span>
+              <div class="pour-chapters">
+                <article class="pour-chapter is-active">
+                  <h3>01. Velvety Extraction</h3>
+                  <p>Double-shot Yirgacheffe pulled at 9 bars yields tiger-striped hazelnut crema before the first drop of steamed milk meets the cup.</p>
+                </article>
+                <article class="pour-chapter">
+                  <h3>02. Silken Microfoam</h3>
+                  <p>Textured at 62°C for natural lactose sweetness, milk folds gracefully into the espresso heart in one continuous motion.</p>
+                </article>
+                <article class="pour-chapter">
+                  <h3>03. Served Warm</h3>
+                  <p>Finished in hand-thrown stoneware alongside a golden, shatter-crisp croissant straight from the morning bake.</p>
+                </article>
+              </div>
+
+              <div class="pour-progress-rail">
+                <span id="pour-frame-counter">01 / 72</span>
+                <div class="pour-progress-track">
+                  <div class="pour-progress-fill" id="pour-progress-fill"></div>
+                </div>
+                <span>SCROLL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 2: Espresso at 9 Bars -->
+        <div class="theatre-act" id="theatre-act-2">
+          <div class="theatre-act-grid">
+            <div class="theatre-act-copy">
+              <span class="eyebrow">Act 02 · Espresso</span>
+              <h2 style="color: var(--primary);">Extracted at 9 Bars</h2>
+              <p>Syrupy body, caramel crema, and balanced dark cacao sweetness dialed fresh each morning by our lead baristas.</p>
+              <a href="menu.html" class="btn-savoy">
+                <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+                <span>Order Espresso</span>
+              </a>
+            </div>
+            <div class="theatre-card-frame">
+              <img src="assets/images/spot-espresso.jpg" alt="Fresh espresso extracting into glass beaker">
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 3: Bloom & Pour-Over -->
+        <div class="theatre-act" id="theatre-act-3">
+          <div class="theatre-act-grid">
+            <div class="theatre-card-frame">
+              <img src="assets/images/spot-pourover.jpg" alt="Gooseneck kettle pouring hot water over coffee grounds">
+            </div>
+            <div class="theatre-act-copy">
+              <span class="eyebrow">Act 03 · Filter Craft</span>
+              <h2 style="color: var(--bark);">Bloom &amp; Pour-Over</h2>
+              <p>Gooseneck temperature control at 93°C unlocks jasmine aromatics and crisp berry brightness in every carafe.</p>
+              <a href="menu.html" class="btn-savoy">
+                <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+                <span>Explore Filter</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 4: Fanning Artisan Dessert & Pairing Trio -->
+        <div class="theatre-act" id="theatre-act-4">
+          <div class="theatre-act-grid">
+            <div class="theatre-act-copy">
+              <span class="eyebrow">Act 04 · Reserve Pairings</span>
+              <h2 style="color: var(--primary);">Layered Indulgence</h2>
+              <p>Cocoa-dusted tiramisu, ceremonial matcha pairings, and chilled espresso creations crafted to linger over.</p>
+              <a href="menu.html" class="btn-savoy">
+                <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+                <span>See Pairings</span>
+              </a>
+            </div>
+            <div class="fan-stage">
+              <div class="fan-card"><img src="assets/images/fan-1.jpg" alt="Matcha latte and layered dessert tray"></div>
+              <div class="fan-card"><img src="assets/images/fan-2.jpg" alt="Cocoa-dusted tiramisu slice"></div>
+              <div class="fan-card"><img src="assets/images/fan-3.jpg" alt="Creamy tiramisu cups with ladyfingers"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 5: Dawn Hearth Rise -->
+        <div class="theatre-act" id="theatre-act-5">
+          <div class="theatre-act-grid">
+            <div class="theatre-card-frame">
+              <img src="assets/images/dawn-hearth.jpg" alt="Layered artisan pastry topped with whipped cream">
+            </div>
+            <div class="theatre-act-copy">
+              <span class="eyebrow">Act 05 · Morning Hearth</span>
+              <h2 style="color: var(--bark);">Baked Every Dawn</h2>
+              <p>Twenty-seven layers of cultured French butter, wild berries, and warm cinnamon swirls ready at first light.</p>
+              <a href="menu.html" class="btn-savoy">
+                <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+                <span>View All Pastries</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Asymmetric 4-Column Bento Craft Grid -->
+    <section class="bento-section">
+      <div class="container">
+        <div class="bento-header" data-reveal>
+          <span class="eyebrow">Curated Categories</span>
+          <h2>Craft comes in <em>every</em> pour!</h2>
+        </div>
+
+        <div class="bento-grid">
+          <a href="menu.html" class="bento-card is-tall">
+            <img src="assets/images/bento-espresso.jpg" alt="Single-Origin Espresso pouring into ribbed glass">
+            <div class="bento-card-top">
+              <span class="bento-card-title">Espresso</span>
+              <span class="bento-plus" aria-hidden="true">+</span>
+            </div>
+            <span class="bento-card-sub">9-Bar Double Ristretto</span>
+          </a>
+
+          <a href="menu.html" class="bento-card">
+            <img src="assets/images/bento-pourover.jpg" alt="Chemex pour-over coffee service">
+            <div class="bento-card-top">
+              <span class="bento-card-title">Pour-Over</span>
+              <span class="bento-plus" aria-hidden="true">+</span>
+            </div>
+            <span class="bento-card-sub">Single Estate</span>
+          </a>
+
+          <a href="menu.html" class="bento-card">
+            <img src="assets/images/bento-carafe.jpg" alt="Barista pouring brewed coffee into carafe">
+            <div class="bento-card-top">
+              <span class="bento-card-title">Slow Brew</span>
+              <span class="bento-plus" aria-hidden="true">+</span>
+            </div>
+            <span class="bento-card-sub">Chilled &amp; Filter</span>
+          </a>
+
+          <a href="menu.html" class="bento-card is-tall">
+            <img src="assets/images/bento-bakery.jpg" alt="Coffee grinder and fresh pastry display">
+            <div class="bento-card-top">
+              <span class="bento-card-title">Pastries</span>
+              <span class="bento-plus" aria-hidden="true">+</span>
+            </div>
+            <span class="bento-card-sub">27-Layer Dawn Bake</span>
+          </a>
+
+          <a href="menu.html" class="bento-card">
+            <img src="assets/images/bento-cupping.jpg" alt="Specialty coffee tasting cupping session">
+            <div class="bento-card-top">
+              <span class="bento-card-title">Tastings</span>
+              <span class="bento-plus" aria-hidden="true">+</span>
+            </div>
+            <span class="bento-card-sub">Weekly Flights</span>
+          </a>
+
+          <a href="menu.html" class="bento-card">
+            <img src="assets/images/bento-grinder.jpg" alt="Roasted Arabica coffee beans inside burr grinder">
+            <div class="bento-card-top">
+              <span class="bento-card-title">Whole Beans</span>
+              <span class="bento-plus" aria-hidden="true">+</span>
+            </div>
+            <span class="bento-card-sub">Small-Batch Roast</span>
+          </a>
+        </div>
+
+        <div class="bento-footer-cta">
+          <a href="menu.html" class="btn-savoy">
+            <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+            <span>View All Menu</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Multi-Depth Parallax Ingredients ("What's in your cup?") -->
+    <section class="ingredients-parallax-section" id="ingredients-parallax">
+      <div class="parallax-medallion pm-1" data-speed="110" aria-hidden="true">
+        <img src="assets/images/roast-machine.jpg" alt="">
+      </div>
+      <div class="parallax-medallion pm-2" data-speed="185" aria-hidden="true">
+        <img src="assets/images/cafe-vietnam.jpg" alt="">
+      </div>
+      <div class="parallax-medallion pm-3" data-speed="-130" aria-hidden="true">
+        <img src="assets/images/roast-beans-bar.jpg" alt="">
+      </div>
+      <div class="parallax-medallion pm-4" data-speed="95" aria-hidden="true">
+        <img src="assets/images/roast-counter.jpg" alt="">
+      </div>
+
+      <div class="ingredients-center" data-reveal>
+        <span class="eyebrow" style="justify-content:center;">Pure Provenance</span>
+        <h2>What's in<br>your cup?</h2>
+        <p>Direct-trade Arabica micro-lots, pasture-raised dairy, crushed cardamom, and unbleached stone-milled flour—nothing artificial, ever.</p>
+        <a href="about.html" class="btn-savoy">
+          <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+          <span>Know More</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Wavy Roastery Gallery Card -->
+    <section class="wavy-gallery-banner">
+      <svg class="wavy-top-mask" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="currentColor" d="M0,0 L1440,0 L1440,42 C1120,96 760,12 420,66 C200,98 80,55 0,34 Z"/>
+      </svg>
+      <img class="wavy-gallery-bg" src="assets/images/roast-slayer.jpg" alt="Slayer espresso machine on counter inside Easins Coffee">
+      <div class="container">
+        <div class="wavy-floating-card">
+          <span class="eyebrow">Atmosphere &amp; Film</span>
+          <h3>Discover roasted aromas inside our coffee gallery</h3>
+          <a href="gallery.html" class="btn-savoy">
+            <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+            <span>Explore Now</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Required Highlight Cards -->
+    <section class="section-pad section-cream">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">House Pillars</span>
+            <h2 class="display-title">Crafted for <em>Unhurried</em> Mornings</h2>
+          </div>
+          <p class="section-sub">
+            Every cup is dialed in to the gram and paired with hearth-baked pastries pulled warm from our stone deck oven.
+          </p>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="highlight-card" data-reveal>
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                <line x1="6" y1="2" x2="6" y2="4"/>
+                <line x1="10" y1="2" x2="10" y2="4"/>
+                <line x1="14" y1="2" x2="14" y2="4"/>
+              </svg>
+            </div>
+            <h3>Fresh Coffee</h3>
+            <p>Direct-trade Arabica beans roasted weekly in small batches for syrupy espresso crema, balanced pour-overs, and slow-steeped cold brew.</p>
+            <span class="card-meta-line">93°C Precision Extraction</span>
+          </article>
+
+          <article class="highlight-card" data-reveal style="--reveal-delay: 90ms">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.6 13.11 12 6l7.4 7.11a3 3 0 0 1-1.9 5.39H6.5a3 3 0 0 1-1.9-5.39Z"/>
+                <path d="M9 10.5 12 18l3-7.5"/>
+              </svg>
+            </div>
+            <h3>Homemade Pastries</h3>
+            <p>Flaky French-butter croissants, wild blueberry muffins, spiced cinnamon rolls, and fruit-glazed danishes baked from scratch at dawn.</p>
+            <span class="card-meta-line">Laminated Before Sunrise</span>
+          </article>
+
+          <article class="highlight-card" data-reveal style="--reveal-delay: 180ms">
+            <div class="card-icon-wrap" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              </svg>
+            </div>
+            <h3>Cozy Atmosphere</h3>
+            <p>Warm walnut tables, sunlit reading alcoves, acoustic calm, and attentive baristas who know your morning ritual by heart.</p>
+            <span class="card-meta-line">Neighborhood Sanctuary</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Statement Beat -->
+    <section class="statement-section">
+      <div class="container">
+        <div class="statement-grid">
+          <div class="statement-copy" data-reveal>
+            <h2 class="statement-headline">
+              Let's brew
+              <span class="smile-word">
+                warmth
+                <svg class="statement-smile-svg" viewBox="0 0 220 20" fill="none" aria-hidden="true">
+                  <path d="M6 4 C62 19, 158 19, 214 4" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              together
+            </h2>
+            <p>
+              Led by Founder MD. Easin Shahmir and our dedicated craft team, every morning service is built around precision roasting, honest ingredients, and warm hospitality.
+            </p>
+            <a href="about.html" class="btn-savoy">
+              <span class="btn-savoy-icon" aria-hidden="true">&rarr;</span>
+              <span>Meet Our Leadership</span>
+            </a>
+          </div>
+
+          <div class="statement-circle-photo" data-reveal data-curtain>
+            <img src="assets/images/cafe-plants.jpg" alt="Sunlit coffee counter with plants at Easins Coffee">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operating Hours & Table Reservation -->
+    <section class="section-pad section-paper" id="reserve-table">
+      <div class="container">
+        <div class="hours-split">
+          <div data-reveal>
+            <span class="eyebrow">Visiting Us</span>
+            <h2 class="display-title" style="font-size: clamp(2.1rem, 3.8vw, 3.2rem); margin: 0.65rem 0 1rem;">
+              Operating <em>Hours</em> &amp; Tasting Bar
+            </h2>
+            <p style="color: var(--muted); margin-bottom: 1.8rem;">
+              Whether you stop by for an early single-origin espresso or settle in for a weekend tasting flight, our doors are open seven days a week.
+            </p>
+
+            <div class="hours-card">
+              <div class="hours-header-row">
+                <h3 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--bark);">Opening Hours</h3>
+                <span id="live-open-pill" class="live-status-pill">Daily Service</span>
+              </div>
+              <ul class="hours-list">
+                <li>
+                  <span class="hours-day">Monday–Friday</span>
+                  <span class="hours-time">7am–8pm</span>
+                </li>
+                <li>
+                  <span class="hours-day">Saturday–Sunday</span>
+                  <span class="hours-time">8am–6pm</span>
+                </li>
+              </ul>
+              <div style="margin-top: 1.75rem; display: flex; gap: 0.85rem; flex-wrap: wrap;">
+                <a href="menu.html" class="btn btn-primary">Explore Full Menu</a>
+                <a href="contact.html" class="btn btn-outline-dark">Directions &amp; Map</a>
+              </div>
+            </div>
+          </div>
+
+          <div data-reveal style="--reveal-delay: 100ms;">
+            <div class="contact-card" style="padding: clamp(1.5rem, 3vw, 2.2rem);">
+              <span class="eyebrow">Book Your Seat</span>
+              <h3 style="font-family: var(--font-display); font-size: 1.85rem; color: var(--bark); margin-top: 0.4rem;">Reserve a Tasting Table</h3>
+              <form id="reservation-form" class="reservation-form-grid">
+                <div class="form-field">
+                  <label for="res-name">Guest Name</label>
+                  <input type="text" id="res-name" name="guest_name" required placeholder="Alex Morgan">
+                </div>
+                <div class="form-field">
+                  <label for="res-email">Email</label>
+                  <input type="email" id="res-email" name="guest_email" required placeholder="alex@example.com">
+                </div>
+                <div class="form-field">
+                  <label for="res-date">Date</label>
+                  <input type="date" id="res-date" name="reservation_date" required>
+                </div>
+                <div class="form-field">
+                  <label for="res-time">Time</label>
+                  <input type="time" id="res-time" name="reservation_time" required value="09:30">
+                </div>
+                <div class="form-field">
+                  <label for="res-party">Party Size</label>
+                  <select id="res-party" name="party_size">
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="6">6 Guests</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="res-seating">Seating</label>
+                  <select id="res-seating" name="seating_preference">
+                    <option value="Tasting Bar">Espresso Tasting Bar</option>
+                    <option value="Window Alcove">Window Alcove</option>
+                    <option value="Courtyard Patio">Courtyard Patio</option>
+                  </select>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Table Reservation</button>
+                </div>
+              </form>
+              <div id="reservation-status" class="form-status" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Consistent Footer with Fine-Line Illustration -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-crest" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Easins Coffee</span>
+            <span class="brand-sub">Roastery &amp; Bakery</span>
+          </span>
+        </a>
+        <p>Satarkul, Uttar Badda, Kazibari, Dhaka · Small-batch specialty coffee and hearth-baked artisan pastries crafted daily.</p>
+        <form class="footer-newsletter" id="footer-newsletter">
+          <input type="email" name="email" required placeholder="Email for roast drops..." aria-label="Newsletter email">
+          <button type="submit">Join</button>
+        </form>
+        <p class="footer-newsletter-msg" id="newsletter-msg" role="status"></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin.html">Store Ops (DB)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <ul class="social-links">
+          <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://x.com" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <svg class="footer-hills-line" viewBox="0 0 1200 48" fill="none" aria-hidden="true">
+      <path d="M0 44 Q 180 14, 360 36 T 720 30 T 1080 38 T 1200 28" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+
+    <div class="footer-bottom">
+      <p>© 2026 Easins Coffee. All rights reserved.</p>
+      <p style="font-family: var(--font-mono); font-size: 0.78rem;">Mon–Fri 7am–8pm · Sat–Sun 8am–6pm</p>
+    </div>
+  </footer>
+
+  <!-- Pre-Order Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="order-drawer" id="order-drawer" aria-label="Pre-order tray">
+    <div class="drawer-header">
+      <h3>Pre-Order Tray</h3>
+      <button type="button" class="drawer-close" id="close-bag-btn" aria-label="Close tray">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div id="bag-items-list"></div>
+      <form id="preorder-form" class="form-grid" style="margin-top: 1.5rem;">
+        <div class="form-field">
+          <label for="order-name">Your Name</label>
+          <input type="text" id="order-name" name="customer_name" required placeholder="Full name">
+        </div>
+        <div class="form-field">
+          <label for="order-email">Email</label>
+          <input type="email" id="order-email" name="customer_email" required placeholder="you@example.com">
+        </div>
+        <div class="form-field">
+          <label for="order-pickup">Pickup Window</label>
+          <select id="order-pickup" name="pickup_time" required>
+            <option value="In 15 minutes">In 15 minutes</option>
+            <option value="In 30 minutes">In 30 minutes</option>
+            <option value="Tomorrow 8:00 AM">Tomorrow 8:00 AM</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="order-notes">Barista Notes</label>
+          <input type="text" id="order-notes" name="notes" placeholder="Oat milk, extra hot, etc.">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Place Order</button>
+      </form>
+      <div id="order-status" class="form-status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="drawer-footer" style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-weight:600;">Total</span>
+      <strong id="bag-total-amount" style="font-family:var(--font-mono);font-size:1.15rem;color:var(--primary);">৳0</strong>
+    </div>
+  </aside>
+
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

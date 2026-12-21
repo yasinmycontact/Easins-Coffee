@@ -1,0 +1,13 @@
+{
+  "name": "easins-coffee",
+  "version": "1.0.0",
+  "description": "Easins Coffee — Specialty Roastery & Artisan Bakery with Savoy-style GSAP scroll choreography and Node.js SQLite backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "author": "MD. Easin Shahmir"
+}
