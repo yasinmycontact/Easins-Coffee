@@ -152,16 +152,21 @@ function seedDatabase() {
     const team = [
       ['MD. Easin Shahmir', 'Founder & Chief Executive Officer', 'Founder and principal owner guiding the vision, direct-trade specialty sourcing, and uncompromising hospitality standard of Easins Coffee.', 'Executive Vision & Brand Leadership', 'assets/images/team-yasin-sabir.webp', 1],
       ['Al Amin', 'Co-Founder & Chief Operations Officer', 'Oversees daily roastery logistics, quality assurance, supply partnerships, and operational excellence across every guest touchpoint.', 'Operations & Strategic Growth', 'assets/images/team-cofounder-1.jpg', 2],
-      ['Mahmudul Hasan Naim', 'Co-Founder & Director of Craft & Hospitality', 'Leads barista training, seasonal beverage curation, and warm guest experience across the espresso bar and bakery hearth.', 'Craft Standards & Guest Experience', 'assets/images/team-cofounder-2.jpg', 3],
+      ['Mahmudul Hasan Nayeem', 'Co-Founder & Director of Craft & Hospitality', 'Leads barista training, seasonal beverage curation, and warm guest experience across the espresso bar and bakery hearth.', 'Craft Standards & Guest Experience', 'assets/images/team-cofounder-2.jpg', 3],
     ];
 
     for (const member of team) insertTeam.run(...member);
   } else {
-    // Keep Founder bio aligned with Easins Coffee brand
+    // Keep Founder bio aligned with Easins Coffee brand and co-founder spelling updated
     db.prepare(`
       UPDATE team_members
       SET bio = REPLACE(bio, 'Local Coffee Shop', 'Easins Coffee')
       WHERE bio LIKE '%Local Coffee Shop%'
+    `).run();
+    db.prepare(`
+      UPDATE team_members
+      SET name = 'Mahmudul Hasan Nayeem'
+      WHERE name = 'Mahmudul Hasan Naim'
     `).run();
   }
 
