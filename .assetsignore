@@ -1,0 +1,15 @@
+# Exclude backend, database, scripts, and internal metadata from public static assets
+server.js
+db.js
+package.json
+package-lock.json
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.bat
+README.md
+.git
+.gitignore
+.nojekyll
+node_modules
